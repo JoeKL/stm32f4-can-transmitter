@@ -25,10 +25,8 @@ fn main() -> ! {
     let cp = cortex_m::Peripherals::take().unwrap();
     let dp = pac::Peripherals::take().unwrap();
 
-    // RCC Clock Setup: Configure System Clock (sys_ck) to 100 MHz
     let mut rcc = dp.RCC.constrain();
     let mut delay = cp.SYST.delay(&rcc.clocks);
-    // let ccdr = rcc.freeze(Config::default());
 
     let gpioc = dp.GPIOC.split(&mut rcc);
     let mut led = gpioc.pc13.into_push_pull_output();
@@ -36,7 +34,7 @@ fn main() -> ! {
     let gpioa = dp.GPIOA.split(&mut rcc);
 
     let mut _spi_int = gpioa.pa3.into_push_pull_output();
-    _spi_int.set_low();
+    _spi_int.set_high();
 
     let spi1_cs = gpioa.pa4.into_push_pull_output();
     let spi1_sck = gpioa.pa5.into_alternate::<5>();
@@ -75,6 +73,7 @@ fn main() -> ! {
     )
     .unwrap_or_else(|err| {
         hprintln!("Failed to init MCP2515: {:?}", err);
+        panic!();
     });
 
     hprintln!("Entering loop");
@@ -91,14 +90,6 @@ fn main() -> ! {
             Err(e) => hprintln!("Failed to send message: {:?}", e),
         };
 
-        // match can.read_message() {
-        //     Ok(frame) => {
-        //         hprintln!("Got Message: \n {:?}", frame);
-        //     }
-        //     Err(Error::NoMessage) => {
-        //         // hprintln!("No message to read!")
-        //     }
-        //     Err(_) => panic!("Oh no!"),
-        // }
+        delay.delay_ms(1000u32);
     }
 }
