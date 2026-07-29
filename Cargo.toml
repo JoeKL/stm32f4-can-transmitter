@@ -1,0 +1,19 @@
+[package]
+name = "stm32f4-can-transmitter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+embedded-hal = "1.0"
+nb = "1"
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "1.0.0"
+mcp2515 = "0.3.0"
+embedded-hal-bus = "0.3.0"
+cortex-m-semihosting = "0.6.0"
+embedded-can = "0.4.1"
+
+[dependencies.stm32f4xx-hal]
+version = "0.23.0"
+features = ["stm32f411"] # replace the model of your microcontroller here
