@@ -1,6 +1,3 @@
-//! Blinks an LED
-
-#![deny(unsafe_code)]
 #![no_main]
 #![no_std]
 
